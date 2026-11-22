@@ -1,5 +1,7 @@
 # skilllock
 
+[English](README.md) | [简体中文](README.zh-CN.md)
+
 **A lockfile for Agent Skills: pin the version, verify the content, refuse the surprise.**
 
 [![CI](https://github.com/NPLMSHJTR/skilllock/actions/workflows/ci.yml/badge.svg)](https://github.com/NPLMSHJTR/skilllock/actions/workflows/ci.yml)
@@ -25,6 +27,17 @@ FAIL csv-profile
                                 content hashes to sha256:4a80e433e2c4…
 
 0/1 verified
+```
+
+## Workflow
+
+```mermaid
+flowchart LR
+    A["1. Normalise Line Endings<br/>(.gitattributes: * text=auto eol=lf)"] --> B["2. Pin Skill Revision & File Hashes<br/>(skilllock lock --source ... --revision SHA)"]
+    B --> C["3. Inspect Locked Manifest<br/>(skilllock show)"]
+    C --> D["4. Verify Before Use / in CI<br/>(skilllock verify & skilllock check)"]
+    D -->|Tampered or unlisted file| E["Fail Build (exit 1)"]
+    D -->|Exact SHA-256 match| F["Safe for Agent Execution (exit 0)"]
 ```
 
 ## What it actually catches
